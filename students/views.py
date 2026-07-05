@@ -1,5 +1,7 @@
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, render
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import Student
 
@@ -20,8 +22,17 @@ def dashboard(request):
 
 
 def signup(request):
-    return render(request, "signup.html")
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+        
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("dashboard")
+    else:
+        form = UserCreationForm()
+    
+    return render(request, "signup.html", {"form": form})
 
-
-def login_view(request):
-    return render(request, "login.html")

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}SkillPortal{% endblock %}</title>
+    <title>{% block title %}Batch Portal{% endblock %}</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -19,20 +19,20 @@
                 extend: {
                     colors: {
                         brand: {
-                            primary: '#0B4D1E',
-                            secondary: '#113F21',
-                            tertiary: '#0C4E1F',
+                            primary: '#000000',
+                            secondary: '#171717',
+                            tertiary: '#262626',
                             neutral: '#FFFFFF',
-                            surface: '#0B4D1E',
-                            accent: '#0B4D1E',
-                            textPrimary: '#252523',
-                            textSecondary: '#2B2B2A',
-                            border: '#0C4E1F',
+                            surface: '#000000',
+                            accent: '#000000',
+                            textPrimary: '#000000',
+                            textSecondary: '#525252',
+                            border: '#E5E5E5',
                         }
                     },
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        display: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Inter', 'sans-serif'],
                     },
                     spacing: {
                         'base': '8px',
@@ -56,54 +56,16 @@
         };
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
-    <style>
-        /* Base styles */
-        body {
-            background-color: #FFFFFF;
-            color: #252523;
-        }
-        .dark body {
-            background-color: #0d0d0d;
-            color: #FFFFFF;
-        }
-        
-        /* Glass effect utility */
-        .glass-surface {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(8px);
-            border: 0px solid rgb(229, 231, 235);
-            border-radius: 27px;
-            padding: 24px;
-        }
-        .dark .glass-surface {
-            background: rgba(11, 77, 30, 0.7);
-            border-color: rgba(12, 78, 31, 0.5);
-        }
-
-        /* Gradient Border Shell utility */
-        .gradient-shell {
-            background: linear-gradient(to right bottom, rgb(255, 255, 255), rgb(255, 255, 255), rgb(247, 246, 241));
-            padding: 1px;
-            border-radius: 32px;
-            box-shadow: 0 16px 48px 0 rgba(35, 42, 35, 0.08);
-        }
-        .dark .gradient-shell {
-            background: linear-gradient(to right bottom, #113F21, #0B4D1E, #0C4E1F);
-            box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.5);
-        }
-    </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased overflow-x-hidden relative">
+<body class="min-h-screen flex flex-col font-sans antialiased overflow-x-hidden relative bg-white dark:bg-black text-black dark:text-white">
 
-    <!-- WebGL Background -->
-    <canvas id="auraCanvas" aria-hidden="true" class="fixed inset-0 z-0 h-full w-full pointer-events-none opacity-70"></canvas>
-    
     <!-- Content Wrapper -->
     <div class="relative z-10 flex flex-col min-h-screen">
-        <nav class="border-b border-brand-border/10 dark:border-brand-border/50 bg-white/50 dark:bg-gray-950/50 backdrop-blur-md sticky top-0 z-50">
+        <nav class="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black sticky top-0 z-50">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-                <a href="/" class="text-xl font-display font-semibold tracking-tight text-brand-primary dark:text-white">Portrait Stories</a>
+                <a href="/" class="text-xl font-display font-semibold tracking-tight text-brand-primary dark:text-white">Batch Portal</a>
                 <div class="flex items-center gap-4">
                     <button
                         type="button"
@@ -156,148 +118,5 @@
         });
     </script>
     
-    <!-- WebGL Background Script -->
-    <script>
-        (function() {
-            const canvas = document.getElementById('auraCanvas');
-            const gl = canvas.getContext('webgl', { alpha: true, antialias: true, depth: false });
-            if (!gl) return;
-
-            let width, height;
-            const pointer = { x: 0.5, y: 0.5 };
-            let targetPointer = { x: 0.5, y: 0.5 };
-
-            window.addEventListener('mousemove', (e) => {
-                targetPointer.x = e.clientX / window.innerWidth;
-                targetPointer.y = 1.0 - (e.clientY / window.innerHeight);
-            });
-
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2); // clamp dpr
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
-                gl.viewport(0, 0, canvas.width, canvas.height);
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            const vsSource = `
-                attribute vec2 position;
-                varying vec2 vUv;
-                void main() {
-                    vUv = position * 0.5 + 0.5;
-                    gl_Position = vec4(position, 0.0, 1.0);
-                }
-            `;
-
-            const fsSource = `
-                precision mediump float;
-                uniform vec2 resolution;
-                uniform float time;
-                uniform vec2 pointer;
-                varying vec2 vUv;
-
-                void main() {
-                    vec2 uv = gl_FragCoord.xy / resolution.xy;
-                    
-                    // Aspect ratio correction
-                    vec2 p = uv * 2.0 - 1.0;
-                    p.x *= resolution.x / resolution.y;
-                    
-                    vec2 pointerAdjusted = pointer * 2.0 - 1.0;
-                    pointerAdjusted.x *= resolution.x / resolution.y;
-
-                    // Grid pattern for dot matrix
-                    float grid = 40.0;
-                    vec2 gv = fract(p * grid) - 0.5;
-                    vec2 id = floor(p * grid);
-
-                    // Drift interaction
-                    vec2 drift = (pointerAdjusted * 0.1) * sin(time * 0.5 + id.x * 0.1);
-                    gv += drift;
-
-                    // Distance to center of grid cell
-                    float d = length(gv);
-                    
-                    // Soft depth fade and breathing pulse
-                    float pulse = sin(time * 2.0 + length(id) * 0.5) * 0.5 + 0.5;
-                    float radius = 0.1 + 0.05 * pulse;
-                    float dotMask = smoothstep(radius, radius - 0.05, d);
-                    
-                    // Soft amber color
-                    vec3 col = vec3(0.95, 0.75, 0.2) * dotMask * 0.5;
-                    
-                    // Vignette fade
-                    float vignette = 1.0 - smoothstep(0.5, 1.5, length(p));
-                    col *= vignette;
-
-                    gl_FragColor = vec4(col, dotMask * 0.3 * vignette);
-                }
-            `;
-
-            function createShader(type, source) {
-                const shader = gl.createShader(type);
-                gl.shaderSource(shader, source);
-                gl.compileShader(shader);
-                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                    console.error('Shader error:', gl.getShaderInfoLog(shader));
-                    gl.deleteShader(shader);
-                    return null;
-                }
-                return shader;
-            }
-
-            const vs = createShader(gl.VERTEX_SHADER, vsSource);
-            const fs = createShader(gl.FRAGMENT_SHADER, fsSource);
-            const program = gl.createProgram();
-            gl.attachShader(program, vs);
-            gl.attachShader(program, fs);
-            gl.linkProgram(program);
-            gl.useProgram(program);
-
-            const positionBuffer = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-            const positions = new Float32Array([
-                -1.0, -1.0,
-                 1.0, -1.0,
-                -1.0,  1.0,
-                -1.0,  1.0,
-                 1.0, -1.0,
-                 1.0,  1.0
-            ]);
-            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
-
-            const positionLocation = gl.getAttribLocation(program, 'position');
-            gl.enableVertexAttribArray(positionLocation);
-            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
-
-            const resolutionLoc = gl.getUniformLocation(program, 'resolution');
-            const timeLoc = gl.getUniformLocation(program, 'time');
-            const pointerLoc = gl.getUniformLocation(program, 'pointer');
-
-            const startTime = performance.now();
-
-            function render(now) {
-                const time = (now - startTime) * 0.001;
-                
-                // pointer drift interpolation
-                pointer.x += (targetPointer.x - pointer.x) * 0.05;
-                pointer.y += (targetPointer.y - pointer.y) * 0.05;
-
-                gl.uniform2f(resolutionLoc, canvas.width, canvas.height);
-                gl.uniform1f(timeLoc, time);
-                gl.uniform2f(pointerLoc, pointer.x, pointer.y);
-
-                gl.clearColor(0, 0, 0, 0);
-                gl.clear(gl.COLOR_BUFFER_BIT);
-                gl.drawArrays(gl.TRIANGLES, 0, 6);
-
-                requestAnimationFrame(render);
-            }
-            requestAnimationFrame(render);
-        })();
-    </script>
 </body>
 </html>
