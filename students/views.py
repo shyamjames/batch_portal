@@ -3,12 +3,39 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 
+from django.db.models import Q
 from .models import Student, Skill, StudentSkill, Certification
 from .forms import StudentProfileForm, CertificationForm
 
 
 def home(request):
-    return render(request, "home.html")
+    q = request.GET.get('q', '')
+    skills_param = request.GET.getlist('skills')
+    
+    students = Student.objects.all()
+    if q:
+        students = students.filter(
+            Q(name__icontains=q) | 
+            Q(bio__icontains=q) |
+            Q(batch__icontains=q)
+        ).distinct()
+        
+    if skills_param:
+        for skill in skills_param:
+            students = students.filter(skills__name=skill)
+            
+    all_skills = Skill.objects.all().values_list('name', flat=True)
+    
+    context = {
+        'students': students,
+        'q': q,
+        'active_skills': skills_param,
+        'all_skills': all_skills
+    }
+    
+    if request.headers.get('HX-Request'):
+        return render(request, "_card_grid.html", context)
+    return render(request, "home.html", context)
 
 
 def student_detail(request, student_id):
