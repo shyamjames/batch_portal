@@ -17,23 +17,23 @@
     </div>
 
     <div class="card" style="padding: 0;">
-        <h3 style="padding: 24px 24px 16px 24px; margin: 0; border-bottom: var(--border-default);">Your Profiles</h3>
+        <h3 style="padding: 24px 24px 16px 24px; margin: 0; border-bottom: 1px solid var(--c-gray-hover);">Your Profiles</h3>
         
         {% if student %}
             <ul style="list-style: none;">
-                <li style="border-bottom: var(--border-default); display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
+                <li style="display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
                     <div style="display: flex; align-items: center;">
                         {% if student.photo %}
-                        <img src="{{ student.photo.url }}" alt="" style="width: 40px; height: 40px; object-fit: cover; border: var(--border-default); margin-right: 16px;">
+                        <img src="{{ student.photo.url }}" alt="" style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%; margin-right: 16px;">
                         {% endif %}
                         <div>
-                            <h4 style="margin: 0; text-transform: uppercase; font-family: var(--font-display);">{{ student.name }}</h4>
-                            <p style="font-size: 12px; margin-top: 2px;">{{ student.batch }}</p>
+                            <h4 style="margin: 0; font-weight: 700;">{{ student.name }}</h4>
+                            <p style="font-size: 14px; margin-top: 2px; color: var(--c-text-sec);">{{ student.batch }}</p>
                         </div>
                     </div>
-                    <div style="display: flex; gap: 16px;">
-                        <a href="{{ student.get_absolute_url }}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px;">View</a>
-                        <a href="{% url 'student_update' student.pk %}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px; background: var(--c-white); color: var(--c-black);">Edit</a>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="{{ student.get_absolute_url }}" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">View</a>
+                        <a href="{% url 'student_update' student.pk %}" class="btn-secondary" style="padding: 8px 16px; font-size: 14px; border: 1px solid var(--c-black);">Edit</a>
                     </div>
                 </li>
             </ul>
@@ -47,7 +47,7 @@
 
     {% if student %}
     <div class="card" style="padding: 0; margin-top: 40px;">
-        <div style="padding: 24px 24px 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: var(--border-default);">
+        <div style="padding: 24px 24px 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--c-gray-hover);">
             <h3 style="margin: 0;">Your Certifications</h3>
             <a href="{% url 'cert_create' %}" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">Add Certification</a>
         </div>
@@ -55,14 +55,14 @@
         {% if student.certifications.all %}
             <ul style="list-style: none;">
                 {% for cert in student.certifications.all %}
-                <li style="border-bottom: var(--border-default); display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
+                <li style="border-bottom: 1px solid var(--c-gray-hover); display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
                     <div>
-                        <h4 style="margin: 0; text-transform: uppercase; font-family: var(--font-display);">{{ cert.name }}</h4>
-                        <p style="font-size: 12px; margin-top: 2px;">{{ cert.provided_by }}</p>
+                        <h4 style="margin: 0; font-weight: 700;">{{ cert.name }}</h4>
+                        <p style="font-size: 14px; margin-top: 2px; color: var(--c-text-sec);">{{ cert.provided_by }}</p>
                     </div>
-                    <div style="display: flex; gap: 16px;">
-                        <a href="{{ cert.link }}" target="_blank" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px;">View Link</a>
-                        <a href="{% url 'cert_delete' cert.pk %}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px; background: var(--c-white); color: var(--c-error); border-color: var(--c-error);">Delete</a>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="{{ cert.link }}" target="_blank" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">View Link</a>
+                        <a href="{% url 'cert_delete' cert.pk %}" class="btn-secondary" style="padding: 8px 16px; font-size: 14px; color: var(--c-error);">Delete</a>
                     </div>
                 </li>
                 {% endfor %}

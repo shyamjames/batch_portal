@@ -11,7 +11,7 @@
             {% csrf_token %}
             
             {% if form.non_field_errors %}
-                <div style="background: var(--c-error); color: var(--c-white); border: var(--border-default); padding: 16px; margin-bottom: 24px; font-family: var(--font-mono); font-size: 14px;">
+                <div style="background: var(--c-error); color: var(--c-white); border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px;">
                     {% for error in form.non_field_errors %}
                         <p>{{ error }}</p>
                     {% endfor %}
@@ -30,10 +30,10 @@
                         {% if field.field.required %}required{% endif %}
                     >
                     {% if field.help_text %}
-                        <div style="font-family: var(--font-body); font-size: 12px; color: #666; margin-top: 4px;">{{ field.help_text }}</div>
+                        <div style="font-size: 12px; color: var(--c-text-sec); margin-top: 4px;">{{ field.help_text }}</div>
                     {% endif %}
                     {% if field.errors %}
-                        <div style="color: var(--c-error); font-size: 12px; margin-top: 4px; font-weight: 600;">
+                        <div style="color: var(--c-error); font-size: 12px; margin-top: 4px; font-weight: 500;">
                             {{ field.errors.0 }}
                         </div>
                     {% endif %}
