@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Students — SkillPortal{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    {# ── Search ── #}
+    <div class="mb-6">
+        <input
+            type="text"
+            name="q"
+            value="{{ q|default:'' }}"
+            placeholder="Search by name, skill, or bio"
+            hx-get="/"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#results"
+            hx-swap="innerHTML"
+            hx-push-url="true"
+            hx-include="#skill-inputs"
+            class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900/5 focus:border-gray-300 transition-colors"
+        >
+    </div>
+
+    {# ── Hidden inputs: mirrors current skill filters so the search #}
+    {#    request includes them via hx-include. Kept in sync by the   #}
+    {#    hx-swap-oob block inside _card_grid.html.                  #}
+    <div id="skill-inputs" class="hidden" aria-hidden="true">
+        {% for s in active_skills %}
+        <input type="hidden" name="skills" value="{{ s }}">
+        {% endfor %}
+    </div>
+
+    {# ── Swappable region: filter chips + card grid ── #}
+    <div id="results">
+        {% include "_card_grid.html" %}
+    </div>
+
+</div>
+{% endblock %}

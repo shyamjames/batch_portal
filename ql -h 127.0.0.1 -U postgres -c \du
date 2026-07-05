@@ -1,0 +1,6 @@
+                                    List of roles
+        Role name        |                         Attributes                         
+-------------------------+------------------------------------------------------------
+ digievaluation_app_user | 
+ postgres                | Superuser, Create role, Create DB, Replication, Bypass RLS
+
