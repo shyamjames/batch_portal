@@ -115,7 +115,13 @@
     {% for student in students %}
     <a href="{{ student.get_absolute_url }}" class="card student-card">
         <div class="card-header">
+            {% if student.photo %}
             <img src="{{ student.photo.url }}" alt="{{ student.name }}" class="avatar">
+            {% else %}
+            <div class="avatar" style="display: flex; align-items: center; justify-content: center; background: var(--c-chip); color: var(--c-text-sec); font-weight: 700; font-size: 20px;">
+                {{ student.name|first|upper }}
+            </div>
+            {% endif %}
             <div>
                 <h4 style="margin: 0; font-weight: 700;">{{ student.name }}</h4>
                 <p style="font-size: 14px; margin-top: 4px; color: var(--c-text-sec);">{{ student.batch }}</p>

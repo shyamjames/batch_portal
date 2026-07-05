@@ -25,6 +25,10 @@
                     <div style="display: flex; align-items: center;">
                         {% if student.photo %}
                         <img src="{{ student.photo.url }}" alt="" style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%; margin-right: 16px;">
+                        {% else %}
+                        <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--c-chip); color: var(--c-text-sec); font-weight: 700; font-size: 20px; border-radius: 50%; margin-right: 16px;">
+                            {{ student.name|first|upper }}
+                        </div>
                         {% endif %}
                         <div>
                             <h4 style="margin: 0; font-weight: 700;">{{ student.name }}</h4>
