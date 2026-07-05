@@ -3,8 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Student
-from .forms import StudentProfileForm
+from .models import Student, Skill, StudentSkill, Certification
+from .forms import StudentProfileForm, CertificationForm
 
 
 def home(request):
@@ -49,6 +49,8 @@ def student_create(request):
             student = form.save(commit=False)
             student.user = request.user
             student.save()
+            
+            _process_skills(student, form.cleaned_data.get('skills_comma_separated', ''))
             return redirect('dashboard')
     else:
         form = StudentProfileForm()
@@ -63,10 +65,53 @@ def student_update(request, student_id):
     if request.method == "POST":
         form = StudentProfileForm(request.POST, request.FILES, instance=student)
         if form.is_valid():
-            form.save()
+            student = form.save()
+            _process_skills(student, form.cleaned_data.get('skills_comma_separated', ''))
             return redirect('dashboard')
     else:
         form = StudentProfileForm(instance=student)
         
     return render(request, "student_form.html", {"form": form, "action": "UPDATE"})
+
+
+def _process_skills(student, skills_string):
+    # Clear existing skills
+    StudentSkill.objects.filter(student=student).delete()
+    
+    if not skills_string.strip():
+        return
+        
+    skill_names = [s.strip() for s in skills_string.split(',') if s.strip()]
+    for name in skill_names:
+        skill, created = Skill.objects.get_or_create(name__iexact=name, defaults={'name': name})
+        StudentSkill.objects.create(student=student, skill=skill)
+
+@login_required
+def cert_create(request):
+    if not hasattr(request.user, 'student'):
+        return redirect('dashboard')
+        
+    if request.method == "POST":
+        form = CertificationForm(request.POST)
+        if form.is_valid():
+            cert = form.save(commit=False)
+            cert.student = request.user.student
+            cert.save()
+            return redirect('dashboard')
+    else:
+        form = CertificationForm()
+        
+    return render(request, "cert_form.html", {"form": form})
+
+@login_required
+def cert_delete(request, cert_id):
+    if not hasattr(request.user, 'student'):
+        return redirect('dashboard')
+        
+    cert = get_object_or_404(Certification, pk=cert_id, student=request.user.student)
+    if request.method == "POST":
+        cert.delete()
+        return redirect('dashboard')
+    
+    return render(request, "cert_delete_confirm.html", {"cert": cert})
 

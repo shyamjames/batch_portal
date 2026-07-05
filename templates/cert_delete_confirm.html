@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Certification — Batch Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; padding-top: 40px; padding-bottom: 80px;">
+    <div class="card" style="width: 100%; max-width: 640px; padding: 40px; text-align: center;">
+        <h2 style="margin-bottom: 24px; color: var(--c-error);">DELETE CERTIFICATION</h2>
+        
+        <p style="margin-bottom: 40px; font-size: 18px;">
+            Are you sure you want to delete the certification <strong>"{{ cert.name }}"</strong>? This action cannot be undone.
+        </p>
+
+        <form method="post" style="display: flex; justify-content: center; gap: 16px;">
+            {% csrf_token %}
+            <a href="{% url 'dashboard' %}" class="btn-secondary" style="flex: 1;">Cancel</a>
+            <button type="submit" class="btn-primary" style="flex: 1; background: var(--c-error); border-color: var(--c-error); color: var(--c-white);">Yes, Delete</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -12,4 +12,6 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("profile/create/", views.student_create, name="student_create"),
     path("profile/edit/<int:student_id>/", views.student_update, name="student_update"),
+    path("profile/cert/add/", views.cert_create, name="cert_create"),
+    path("profile/cert/delete/<int:cert_id>/", views.cert_delete, name="cert_delete"),
 ]

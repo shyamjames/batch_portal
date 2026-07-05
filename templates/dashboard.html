@@ -44,5 +44,35 @@
             </div>
         {% endif %}
     </div>
+
+    {% if student %}
+    <div class="card" style="padding: 0; margin-top: 40px;">
+        <div style="padding: 24px 24px 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: var(--border-default);">
+            <h3 style="margin: 0;">Your Certifications</h3>
+            <a href="{% url 'cert_create' %}" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">Add Certification</a>
+        </div>
+        
+        {% if student.certifications.all %}
+            <ul style="list-style: none;">
+                {% for cert in student.certifications.all %}
+                <li style="border-bottom: var(--border-default); display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
+                    <div>
+                        <h4 style="margin: 0; text-transform: uppercase; font-family: var(--font-display);">{{ cert.name }}</h4>
+                        <p style="font-size: 12px; margin-top: 2px;">{{ cert.provided_by }}</p>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <a href="{{ cert.link }}" target="_blank" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px;">View Link</a>
+                        <a href="{% url 'cert_delete' cert.pk %}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px; background: var(--c-white); color: var(--c-error); border-color: var(--c-error);">Delete</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div style="padding: 40px 24px; text-align: center;">
+                <p>You haven't added any certifications yet.</p>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
 </div>
 {% endblock %}
