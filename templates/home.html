@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Students — Batch Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 40px; padding-bottom: 80px;">
+
+    {# ── Search ── #}
+    <div style="margin-bottom: 40px;">
+        <input
+            type="text"
+            name="q"
+            value="{{ q|default:'' }}"
+            placeholder="Search by name, skill, or bio..."
+            hx-get="/"
+            hx-trigger="keyup changed delay:300ms"
+            hx-target="#results"
+            hx-swap="innerHTML"
+            hx-push-url="true"
+            hx-include="#skill-inputs"
+            class="form-input"
+            style="padding: 16px 24px; font-size: 18px;"
+        >
+    </div>
+
+    {# ── Hidden inputs ── #}
+    <div id="skill-inputs" style="display: none;" aria-hidden="true">
+        {% for s in active_skills %}
+        <input type="hidden" name="skills" value="{{ s }}">
+        {% endfor %}
+    </div>
+
+    {# ── Swappable region ── #}
+    <div id="results">
+        {% include "_card_grid.html" %}
+    </div>
+
+</div>
+{% endblock %}

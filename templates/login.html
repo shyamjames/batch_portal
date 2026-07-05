@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Log in — Batch Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; padding-top: 64px;">
+    <div class="card" style="width: 100%; max-width: 480px;">
+        <h2 style="margin-bottom: 32px; text-align: center;">LOG IN</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="background: var(--c-error); color: var(--c-white); border: var(--border-default); padding: 16px; margin-bottom: 24px; font-family: var(--font-mono); font-size: 14px;">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    <input 
+                        type="{% if 'password' in field.name %}password{% else %}text{% endif %}" 
+                        name="{{ field.name }}" 
+                        id="{{ field.id_for_label }}" 
+                        class="form-input" 
+                        {% if field.field.required %}required{% endif %}
+                    >
+                    {% if field.errors %}
+                        <div style="color: var(--c-error); font-size: 12px; margin-top: 4px; font-weight: 600;">
+                            {{ field.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <div style="margin-top: 40px;">
+                <button type="submit" class="btn-primary" style="width: 100%;">Log In</button>
+            </div>
+            
+            <p style="margin-top: 24px; text-align: center; font-size: 14px;">
+                Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

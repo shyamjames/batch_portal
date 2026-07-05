@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Batch Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, <strong>{{ request.user.username }}</strong>.</p>
+        </div>
+        <div>
+            <a href="{% url 'student_create' %}" class="btn-primary">Add Profile</a>
+        </div>
+    </div>
+
+    <div class="card" style="padding: 0;">
+        <h3 style="padding: 24px 24px 16px 24px; margin: 0; border-bottom: var(--border-default);">Your Profiles</h3>
+        
+        {% if students %}
+            <ul style="list-style: none;">
+                {% for student in students %}
+                <li style="border-bottom: var(--border-default); display: flex; align-items: center; justify-content: space-between; padding: 16px 24px;">
+                    <div style="display: flex; align-items: center;">
+                        <img src="{{ student.photo.url }}" alt="" style="width: 40px; height: 40px; object-fit: cover; border: var(--border-default); margin-right: 16px;">
+                        <div>
+                            <h4 style="margin: 0; text-transform: uppercase; font-family: var(--font-display);">{{ student.name }}</h4>
+                            <p style="font-size: 12px; margin-top: 2px;">{{ student.batch }}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <a href="{{ student.get_absolute_url }}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px;">View</a>
+                        <a href="{% url 'student_update' student.pk %}" class="btn-primary" style="padding: 6px 16px; font-size: 12px; border-width: 2px; background: var(--c-white); color: var(--c-black);">Edit</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div style="padding: 40px 24px; text-align: center;">
+                <p style="margin-bottom: 24px;">You haven't created any student profiles yet.</p>
+                <a href="{% url 'student_create' %}" class="btn-primary">Create Your First Profile</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

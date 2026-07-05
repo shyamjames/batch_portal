@@ -1,0 +1,159 @@
+{# ================================================================== #}
+{#  OOB swap — re-syncs the hidden inputs next to the search bar    #}
+{# ================================================================== #}
+<div hx-swap-oob="innerHTML:#skill-inputs">
+    {% for s in active_skills %}
+    <input type="hidden" name="skills" value="{{ s }}">
+    {% endfor %}
+</div>
+
+<style>
+    .filter-chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+    }
+    
+    .chip {
+        display: inline-block;
+        background: var(--c-white);
+        color: var(--c-black);
+        border: 2px solid var(--c-black);
+        padding: 4px 12px;
+        font-family: var(--font-body);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all 0.1s;
+    }
+    
+    .chip:hover {
+        background: var(--c-black);
+        color: var(--c-white);
+    }
+    
+    .chip.active {
+        background: var(--c-black);
+        color: var(--c-white);
+    }
+    
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+    
+    .student-card {
+        text-decoration: none;
+        color: var(--c-black);
+        display: block;
+        height: 100%;
+        transition: all 0.1s;
+    }
+    
+    .student-card:hover {
+        background: var(--c-black);
+        color: var(--c-white);
+    }
+    
+    .student-card:hover .tag {
+        border-color: var(--c-white);
+        color: var(--c-white);
+        background: var(--c-black);
+    }
+    
+    .student-card:hover p {
+        color: var(--c-white);
+    }
+    
+    .avatar {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        background: #F0F0F0;
+        margin-right: 16px;
+        border: 2px solid var(--c-black);
+    }
+    
+    .student-card:hover .avatar {
+        border-color: var(--c-white);
+    }
+    
+    .card-header {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+    
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+    
+    .tag {
+        display: inline-block;
+        background: var(--c-white);
+        color: var(--c-black);
+        border: 2px solid var(--c-black);
+        padding: 2px 10px;
+        font-family: var(--font-body);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+
+{# ── Filter chips ── #}
+{% if all_skills %}
+<div class="filter-chips">
+    {% for skill in all_skills %}
+    <a href="#"
+       hx-get="/?q={{ q|default:'' }}{% for s in active_skills %}{% if s != skill %}&skills={{ s }}{% endif %}{% endfor %}{% if skill not in active_skills %}&skills={{ skill }}{% endif %}"
+       hx-target="#results"
+       hx-swap="innerHTML"
+       hx-push-url="true"
+       class="chip {% if skill in active_skills %}active{% endif %}"
+    >{{ skill }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{# ── Card grid ── #}
+{% if students %}
+<div class="grid">
+    {% for student in students %}
+    <a href="{{ student.get_absolute_url }}" class="card student-card">
+        <div class="card-header">
+            <img src="{{ student.photo.url }}" alt="{{ student.name }}" class="avatar">
+            <div>
+                <h4 style="margin: 0; text-transform: uppercase; font-family: var(--font-display);">{{ student.name }}</h4>
+                <p style="font-size: 12px; margin-top: 4px;">{{ student.batch }}</p>
+            </div>
+        </div>
+
+        {% if student.skills_list %}
+        <div class="tags">
+            {% for tag in student.skills_list|slice:":4" %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <p style="font-size: 14px; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">{{ student.bio }}</p>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div style="text-align: center; padding: 64px 0; border: var(--border-default);">
+    <h3 style="margin-bottom: 8px;">NO RESULTS</h3>
+    <p>No students match your search parameters.</p>
+</div>
+{% endif %}
