@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, render
 
 from .models import Student
@@ -12,8 +13,10 @@ def student_detail(request, student_id):
     return render(request, "student_detail.html", {"student": student})
 
 
+@login_required
 def dashboard(request):
-    return render(request, "dashboard.html")
+    student = Student.objects.filter(user=request.user).first()
+    return render(request, "dashboard.html", {"student": student})
 
 
 def signup(request):
