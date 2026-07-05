@@ -19,7 +19,7 @@
        hx-target="#results"
        hx-swap="innerHTML"
        hx-push-url="true"
-       class="flex-shrink-0 inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-colors select-none{% if skill in active_skills %} bg-gray-900 text-white{% else %} border border-gray-200 text-gray-500 hover:border-gray-300 hover:text-gray-700 bg-white{% endif %}"
+       class="flex-shrink-0 inline-flex items-center px-4 py-1.5 rounded-xl text-sm font-medium transition-colors select-none border {% if skill in active_skills %} bg-brand-primary text-white border-brand-primary {% else %} border-brand-border/20 text-brand-textSecondary hover:border-brand-primary/50 hover:text-brand-primary bg-white/50 backdrop-blur-md dark:bg-gray-900/50 dark:border-brand-border/50 dark:text-gray-300 {% endif %}"
     >{{ skill }}</a>
     {% endfor %}
 </div>
@@ -27,32 +27,34 @@
 
 {# ── Card grid ── #}
 {% if students %}
-<div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+<div class="grid gap-6" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
     {% for student in students %}
-    <a href="{{ student.get_absolute_url }}" class="group block border border-gray-200 rounded-lg p-5 hover:border-gray-300 transition-colors">
-        <div class="flex items-start gap-3 mb-3">
-            <img
-                src="{{ student.photo.url }}"
-                alt="{{ student.name }}"
-                loading="lazy"
-                class="w-10 h-10 rounded-full object-cover flex-shrink-0 bg-gray-100"
-            >
-            <div class="min-w-0">
-                <p class="text-sm font-medium text-gray-900 truncate">{{ student.name }}</p>
-                <p class="text-xs text-gray-400 mt-0.5">{{ student.batch }}</p>
+    <div class="gradient-shell group">
+        <a href="{{ student.get_absolute_url }}" class="block glass-surface h-full transition-all hover:bg-white/80 dark:hover:bg-brand-primary/80">
+            <div class="flex items-start gap-4 mb-4">
+                <img
+                    src="{{ student.photo.url }}"
+                    alt="{{ student.name }}"
+                    loading="lazy"
+                    class="w-12 h-12 rounded-full object-cover flex-shrink-0 bg-gray-100 dark:bg-gray-800"
+                >
+                <div class="min-w-0 flex-1">
+                    <p class="text-lg font-display font-semibold text-brand-primary dark:text-white truncate">{{ student.name }}</p>
+                    <p class="text-xs font-medium text-brand-textSecondary/70 dark:text-gray-400 mt-0.5">{{ student.batch }}</p>
+                </div>
             </div>
-        </div>
 
-        {% if student.skills_list %}
-        <div class="flex flex-wrap gap-1 mb-2.5">
-            {% for tag in student.skills_list|slice:":4" %}
-            <span class="inline-block px-2 py-0.5 text-[11px] font-medium text-gray-500 bg-gray-50 rounded-md leading-tight">{{ tag }}</span>
-            {% endfor %}
-        </div>
-        {% endif %}
+            {% if student.skills_list %}
+            <div class="flex flex-wrap gap-1.5 mb-3">
+                {% for tag in student.skills_list|slice:":4" %}
+                <span class="inline-block px-2.5 py-0.5 text-xs font-medium text-brand-textSecondary dark:text-gray-300 bg-white/50 dark:bg-gray-800/50 border border-brand-border/10 dark:border-brand-border/30 rounded-xs leading-tight">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
 
-        <p class="text-xs text-gray-400 leading-relaxed line-clamp-1">{{ student.bio }}</p>
-    </a>
+            <p class="text-sm text-brand-textSecondary/80 dark:text-gray-400 leading-relaxed line-clamp-2">{{ student.bio }}</p>
+        </a>
+    </div>
     {% endfor %}
 </div>
 
